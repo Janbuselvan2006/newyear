@@ -11,6 +11,12 @@ document.querySelectorAll('.timeline-emojis').forEach((holder) => {
     `<span style="--emoji-delay:${emojiIndex * .18}s">${emoji}</span>`
   ).join('');
 });
+document.querySelectorAll('.section-next-button').forEach((button) => {
+  button.addEventListener('click', () => {
+    const nextSection = document.getElementById(button.dataset.next);
+    if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
 const target = new Date(config.targetTime).getTime();
 function renderCountdown() { const distance = preview ? 0 : Math.max(0, target - Date.now()); const values = [Math.floor(distance/86400000), Math.floor(distance/3600000)%24, Math.floor(distance/60000)%60, Math.floor(distance/1000)%60]; $('#countdown').innerHTML = values.map((value, i) => `<div class="time-unit"><strong>${String(value).padStart(2,'0')}</strong><span>${['days','hours','mins','secs'][i]}</span></div>`).join(''); if (distance <= 0 && !unlocked) unlock(); }
 setInterval(renderCountdown, 1000); renderCountdown();
